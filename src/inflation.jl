@@ -94,7 +94,8 @@ const _year2gdp = Dict(
     2021=>118.37, 
     2022=>117.965,
     2023=>122.265,
-    2024=>122.618
+    2024=>125.428,
+    2025=>128.979
 )
 # 2024 value is interpolated based off the data, update when BEA makes the actual data available again
 struct GDP end
@@ -213,7 +214,8 @@ _year2cpi = Dict(
     2021=>270.970,
     2022=>292.655,
     2023=>304.702,
-    2024=>313.689
+    2024=>313.689,
+    2025=>322.115
 
 )
 struct CPI end
