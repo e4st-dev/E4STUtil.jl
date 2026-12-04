@@ -1,3 +1,15 @@
+# GDP implicit price deflator (BEA NIPA Table 1.1.9, line 1), with 2012 = 100.
+#
+# NOTE: BEA moved this index to 2017 = 100 in its September 2023 comprehensive update and no longer
+# publishes the 2012 = 100 series. Every value from 2022 onward must be rescaled before it is added here:
+#     value (2012 = 100) = value from BEA/FRED (2017 = 100) * 107.747 / 100
+# where 107.747 is the 2017 value below. Only ratios are used (usd_cr), so the base year itself does not matter,
+# but all years MUST be on the same base.
+# Annual source if the BEA site is unavailable: FRED series A191RD3A086NBEA (2017 = 100).
+#
+# 2022-2024: values from BEA (2017 = 100: 117.965, 122.265, 125.172) * 1.07747.
+# 2025: 2024 value * 2024->2025 growth from FRED A191RD3A086NBEA as of Dec 2026 (128.893 / 125.587). Uses the growth rate
+#       rather than rescaling FRED's 2025 level because BEA revised 2022-2024 in that vintage; this avoids a jump at 2024/2025.
 const _year2gdp = Dict(
     1929=>9.418,
     1930=>9.073,
@@ -91,14 +103,15 @@ const _year2gdp = Dict(
     2018=>110.321,
     2019=>112.294,
     2020=>113.648,
-    2021=>118.37, 
-    2022=>117.965,
-    2023=>122.265,
-    2024=>125.172
+    2021=>118.37,
+    2022=>127.104,  # 117.965 (2017 = 100) * 1.07747
+    2023=>131.737,  # 122.265 (2017 = 100) * 1.07747
+    2024=>134.869,  # 125.172 (2017 = 100) * 1.07747
+    2025=>138.419   # 134.869 * (128.893 / 125.587), FRED A191RD3A086NBEA growth 2024->2025
 )
 struct GDP end
 const gdp = GDP()
-maxyear(::GDP) = 2024
+maxyear(::GDP) = 2025
 
 _year2cpi = Dict(
     1913=>9.9,
@@ -212,12 +225,13 @@ _year2cpi = Dict(
     2021=>270.970,
     2022=>292.655,
     2023=>304.702,
-    2024=>313.684
+    2024=>313.684,
+    2025=>322.1145
 
 )
 struct CPI end
 const cpi = CPI()
-maxyear(::CPI) = 2024
+maxyear(::CPI) = 2025
 
 """
     usd_cr(y1, y2; source=gdp, future=nothing) -> r
